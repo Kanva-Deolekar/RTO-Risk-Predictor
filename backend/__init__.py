@@ -4,8 +4,12 @@ from pathlib import Path
 from flask import Flask, request
 from config.settings import get_config
 from backend.database import init_db
+from backend.routes.auth import auth_bp
+from backend.routes.dashboard import dashboard_bp
 from backend.routes.health import health_bp
+from backend.routes.orders import orders_bp
 from backend.routes.pages import pages_bp
+from backend.routes.profile import profile_bp
 from backend.utils.responses import error_response
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -14,7 +18,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 def create_app(config_name: str | None = None) -> Flask:
     """Create and configure a Flask application instance.
 
-    Initializes the reusable MongoDB Atlas client container safely.
+    Initializes MongoDB Atlas connection pooling and registers all page,
+    authentication, profile, health, and dashboard API blueprints.
     ML model loading and WhatsApp Cloud API remain deferred to later phases.
     """
     config_class = get_config(config_name)
@@ -35,6 +40,10 @@ def create_app(config_name: str | None = None) -> Flask:
     api_prefix = app.config["API_PREFIX"].rstrip("/")
     app.register_blueprint(pages_bp)
     app.register_blueprint(health_bp, url_prefix=api_prefix)
+    app.register_blueprint(auth_bp, url_prefix=f"{api_prefix}/auth")
+    app.register_blueprint(profile_bp, url_prefix=api_prefix)
+    app.register_blueprint(dashboard_bp, url_prefix=api_prefix)
+    app.register_blueprint(orders_bp, url_prefix=api_prefix)
 
     register_error_handlers(app)
 

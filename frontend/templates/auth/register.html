@@ -11,13 +11,10 @@
                 <span class="fw-bold fs-5">RTO Risk Predictor</span>
             </a>
             <h1 class="h4 fw-bold mb-1">Create Seller Account</h1>
-            <p class="text-muted small mb-0">Start previewing your RTO risk workspace</p>
+            <p class="text-muted small mb-0">Register to access your protected RTO risk workspace</p>
         </div>
 
-        <div class="alert alert-warning py-2 px-3 small d-flex align-items-start gap-2 mb-3" role="status">
-            <i data-lucide="info" class="icon-sm flex-shrink-0 mt-1"></i>
-            <span>UI preview only. Submitting validates fields locally and does not store accounts yet.</span>
-        </div>
+        <div id="register-error" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
 
         <form id="register-form" novalidate>
             <div class="mb-3">
@@ -70,8 +67,8 @@
                 <div class="invalid-feedback" id="reg-confirm-feedback">Passwords must match.</div>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-2 mb-3">
-                Create Account (UI Preview)
+            <button type="submit" id="register-submit-btn" class="btn btn-primary w-100 py-2 mb-3">
+                Create Account
             </button>
 
             <div class="text-center small text-muted">
@@ -79,12 +76,6 @@
                 <a href="{{ url_for('pages.login') }}" class="text-decoration-none fw-semibold">Log in</a>
             </div>
         </form>
-
-        <div class="text-center mt-4 pt-3 border-top">
-            <a href="{{ url_for('pages.dashboard') }}" class="small text-decoration-none text-secondary">
-                Skip to Dashboard UI Preview &rarr;
-            </a>
-        </div>
     </div>
 </div>
 {% endblock %}

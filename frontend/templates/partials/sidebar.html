@@ -66,13 +66,13 @@
 
 <div class="sidebar-footer">
     <div class="sidebar-user-card">
-        <div class="avatar-circle">AS</div>
+        <div class="avatar-circle">{{ current_seller.initials if current_seller else "SR" }}</div>
         <div class="min-w-0 flex-grow-1">
-            <div class="text-white small fw-semibold text-truncate">Aarav Sharma</div>
-            <div class="text-truncate" style="font-size: 0.72rem; color: #94a3b8;">UrbanThread D2C (Preview)</div>
+            <div class="text-white small fw-semibold text-truncate">{{ current_seller.business_name if current_seller else "Seller Account" }}</div>
+            <div class="text-truncate" style="font-size: 0.72rem; color: #94a3b8;">{{ current_seller.email if current_seller else "" }}</div>
         </div>
-        <a href="{{ url_for('pages.login') }}" class="text-secondary text-decoration-none" title="Sign out (preview)">
+        <button type="button" class="btn btn-link p-0 text-secondary text-decoration-none" data-logout-btn title="Log out" aria-label="Log out">
             <i data-lucide="log-out" class="icon-sm"></i>
-        </a>
+        </button>
     </div>
 </div>

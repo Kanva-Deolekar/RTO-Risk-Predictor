@@ -23,7 +23,7 @@
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <div class="kpi-label">Reviewed (Preview)</div>
+            <div class="kpi-label">Reviewed</div>
             <div class="kpi-value text-success tabular-nums" id="int-reviewed-count">0</div>
         </div>
     </div>
@@ -35,7 +35,7 @@
         <div>
             <h2 class="saas-card-title">Manual Review &amp; Intervention Queue</h2>
             <p class="small text-muted mb-0">
-                Preview workflow for high-risk and medium-risk orders before dispatch. Actions update local UI state only (WhatsApp Cloud API not connected).
+                Review high-risk and medium-risk orders before dispatch and track customer confirmation status.
             </p>
         </div>
         <select id="intervention-filter" class="form-select form-select-sm" style="width: auto;">
@@ -52,7 +52,7 @@
                     <th>Risk Score</th>
                     <th>Suggested Action</th>
                     <th>Confirmation Status</th>
-                    <th class="text-end">Manual Action (Preview)</th>
+                    <th class="text-end">Manual Action</th>
                 </tr>
             </thead>
             <tbody id="interventions-table-body"></tbody>

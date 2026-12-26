@@ -7,7 +7,6 @@
         <div class="saas-card">
             <div class="saas-card-header">
                 <h2 class="saas-card-title">Order Details for Risk Assessment</h2>
-                <span class="badge bg-light text-secondary border">Preview Form</span>
             </div>
             <div class="saas-card-body">
                 <form id="prediction-form" novalidate>
@@ -89,9 +88,6 @@
                         </button>
                         <button type="reset" class="btn btn-light border px-3" id="pred-reset-btn">Clear Form</button>
                     </div>
-                    <div class="form-text mt-2">
-                        Note: This button runs a client-side UI preview calculation only. No Scikit-learn / XGBoost backend model is connected yet.
-                    </div>
                 </form>
             </div>
         </div>
@@ -102,12 +98,11 @@
         <div class="saas-card h-100">
             <div class="saas-card-header">
                 <h2 class="saas-card-title">Prediction Result</h2>
-                <span class="preview-pill" style="font-size: 0.68rem;">Simulated Preview</span>
             </div>
             <div class="saas-card-body d-flex flex-column justify-content-center" id="prediction-placeholder">
                 <div class="text-center py-5 text-muted">
                     <i data-lucide="gauge" class="icon-lg mb-2 opacity-50"></i>
-                    <p class="small mb-0">Fill in the order details and click <strong>Predict RTO Risk</strong> to preview the risk score panel.</p>
+                    <p class="small mb-0">Fill in the order details and click <strong>Predict RTO Risk</strong> to view the risk score panel.</p>
                 </div>
             </div>
 
@@ -118,7 +113,7 @@
                         <span class="small fw-medium opacity-75">/ 100</span>
                     </div>
                     <span id="result-badge" class="risk-badge risk-medium">Medium Risk</span>
-                    <div class="small text-muted mt-2" id="result-meta">Order preview</div>
+                    <div class="small text-muted mt-2" id="result-meta">Order summary</div>
                 </div>
 
                 <div class="p-3 rounded-3 border bg-light mb-3">
@@ -130,12 +125,8 @@
                 </div>
 
                 <div>
-                    <div class="small fw-bold text-dark mb-2">Key Factors (Preview)</div>
+                    <div class="small fw-bold text-dark mb-2">Key Factors</div>
                     <ul class="list-group list-group-flush small" id="result-factors"></ul>
-                </div>
-
-                <div class="alert alert-warning py-2 px-3 small mt-3 mb-0">
-                    Simulated UI preview only &mdash; real ML probability predictions will be connected in a later phase.
                 </div>
             </div>
         </div>

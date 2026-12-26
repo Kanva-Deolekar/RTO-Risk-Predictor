@@ -100,6 +100,37 @@ class UsersRepository(BaseRepository):
             return None
         return self.collection.find_one({"_id": oid}, {"password_hash": 0})
 
+    def update_profile(self, user_id: str, updates: dict[str, Any]) -> dict[str, Any] | None:
+        """Update allowed seller profile fields strictly for the given user_id."""
+        try:
+            oid = ObjectId(user_id)
+        except (InvalidId, TypeError):
+            return None
+
+        allowed_fields = {
+            "business_name",
+            "owner_name",
+            "phone",
+            "gstin",
+            "dispatch_city",
+        }
+        safe_updates = {
+            k: v.strip() if isinstance(v, str) else v
+            for k, v in updates.items()
+            if k in allowed_fields and v is not None
+        }
+        if not safe_updates:
+            return self.get_by_id(user_id)
+
+        if "business_name" in safe_updates and len(safe_updates["business_name"]) < 2:
+            raise ValidationError("'business_name' must be at least 2 characters long.")
+
+        safe_updates["updated_at"] = utc_now()
+        result = self.collection.update_one({"_id": oid}, {"$set": safe_updates})
+        if result.matched_count == 0:
+            return None
+        return self.get_by_id(user_id)
+
 
 class OrdersRepository(BaseRepository):
     collection_name = "orders"
@@ -123,6 +154,7 @@ class OrdersRepository(BaseRepository):
         self,
         seller_id: str,
         *,
+        search: str | None = None,
         payment_mode: str | None = None,
         actual_outcome: str | None = None,
         delivery_pincode: str | None = None,
@@ -131,11 +163,21 @@ class OrdersRepository(BaseRepository):
         sid = _require_seller_id(seller_id)
         query: dict[str, Any] = {"seller_id": sid}
         if payment_mode:
-            query["payment_mode"] = payment_mode
+            pm = payment_mode.strip()
+            query["payment_mode"] = "COD" if pm.upper() == "COD" else pm.capitalize()
         if actual_outcome:
-            query["actual_outcome"] = actual_outcome.lower()
+            query["actual_outcome"] = actual_outcome.strip().lower()
         if delivery_pincode:
             query["delivery_pincode"] = str(delivery_pincode).strip()
+        if search and search.strip():
+            import re
+
+            term = re.escape(search.strip())
+            query["$or"] = [
+                {"order_id": {"$regex": term, "$options": "i"}},
+                {"customer_name": {"$regex": term, "$options": "i"}},
+                {"customer_id": {"$regex": term, "$options": "i"}},
+            ]
 
         safe_limit = max(1, min(int(limit), 500))
         return list(
@@ -143,6 +185,53 @@ class OrdersRepository(BaseRepository):
             .sort("order_timestamp", DESCENDING)
             .limit(safe_limit)
         )
+
+    def update_order(self, seller_id: str, order_id: str, updates: dict[str, Any]) -> dict[str, Any] | None:
+        """Update permitted fields on a seller-owned order document."""
+        sid = _require_seller_id(seller_id)
+        existing = self.get_order(sid, order_id)
+        if not existing:
+            return None
+
+        allowed_fields = {
+            "customer_name",
+            "customer_phone",
+            "delivery_pincode",
+            "order_value",
+            "payment_mode",
+            "product_category",
+            "previous_order_count",
+            "previous_rto_count",
+            "actual_outcome",
+        }
+        merged = {
+            "order_id": existing["order_id"],
+            "seller_id": sid,
+            "customer_id": existing["customer_id"],
+            "customer_name": updates.get("customer_name", existing.get("customer_name", "")),
+            "customer_phone": updates.get("customer_phone", existing.get("customer_phone", "")),
+            "delivery_pincode": updates.get("delivery_pincode", existing["delivery_pincode"]),
+            "order_value": updates.get("order_value", existing["order_value"]),
+            "payment_mode": updates.get("payment_mode", existing["payment_mode"]),
+            "product_category": updates.get("product_category", existing["product_category"]),
+            "order_timestamp": existing.get("order_timestamp"),
+            "previous_order_count": updates.get(
+                "previous_order_count", existing.get("previous_order_count", 0)
+            ),
+            "previous_rto_count": updates.get(
+                "previous_rto_count", existing.get("previous_rto_count", 0)
+            ),
+            "actual_outcome": updates.get("actual_outcome", existing["actual_outcome"]),
+        }
+        validated = build_order_doc(**merged)
+        set_payload = {k: validated[k] for k in allowed_fields}
+        set_payload["updated_at"] = utc_now()
+
+        self.collection.update_one(
+            {"seller_id": sid, "order_id": existing["order_id"]},
+            {"$set": set_payload},
+        )
+        return self.get_order(sid, existing["order_id"])
 
     def update_outcome(self, seller_id: str, order_id: str, actual_outcome: str) -> bool:
         sid = _require_seller_id(seller_id)

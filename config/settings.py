@@ -21,6 +21,17 @@ class BaseConfig:
     HOST = os.getenv("HOST", "127.0.0.1")
     PORT = int(os.getenv("PORT", "5000"))
 
+    # Secure session cookie configuration
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = os.getenv("SESSION_COOKIE_SAMESITE", "Lax")
+    SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "false").lower() in (
+        "true",
+        "1",
+        "yes",
+    )
+    SESSION_COOKIE_NAME = os.getenv("SESSION_COOKIE_NAME", "rto_session")
+    PERMANENT_SESSION_LIFETIME = int(os.getenv("SESSION_LIFETIME_SECONDS", str(60 * 60 * 24 * 7)))
+
     # CORS origins for decoupled API consumption
     CORS_ALLOWED_ORIGINS = [
         origin.strip()

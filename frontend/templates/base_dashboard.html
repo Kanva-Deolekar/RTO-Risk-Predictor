@@ -41,14 +41,6 @@
             {% include "partials/topbar.html" %}
 
             <main class="app-content">
-                <div class="preview-banner mb-4" role="status">
-                    <i data-lucide="info" class="icon-sm flex-shrink-0"></i>
-                    <span>
-                        <strong>UI Preview Mode:</strong> Displaying temporary mock data for layout review only.
-                        Forms and action buttons are not yet connected to MongoDB Atlas, authentication, or an ML model.
-                    </span>
-                </div>
-
                 {% block content %}{% endblock %}
             </main>
 

@@ -85,6 +85,23 @@
         bsToast.show();
     }
 
+    function bindLogoutButtons() {
+        const apiPrefix = (global.APP_CONFIG?.API_PREFIX || "/api/v1").replace(/\/+$/, "");
+        document.querySelectorAll("[data-logout-btn]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                try {
+                    await fetch(`${apiPrefix}/auth/logout`, {
+                        method: "POST",
+                        headers: { Accept: "application/json" },
+                        credentials: "same-origin",
+                    });
+                } finally {
+                    window.location.href = "/login";
+                }
+            });
+        });
+    }
+
     global.RTO_UI = Object.freeze({
         initIcons,
         formatINR,
@@ -95,5 +112,8 @@
         showToast,
     });
 
-    document.addEventListener("DOMContentLoaded", initIcons);
+    document.addEventListener("DOMContentLoaded", () => {
+        initIcons();
+        bindLogoutButtons();
+    });
 })(window);

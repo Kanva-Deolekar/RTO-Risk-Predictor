@@ -121,6 +121,10 @@ def build_order_doc(
     delivery_pincode: str,
     order_timestamp: datetime | str | None = None,
     actual_outcome: str = "pending",
+    customer_name: str = "",
+    customer_phone: str = "",
+    previous_order_count: int = 0,
+    previous_rto_count: int = 0,
 ) -> dict[str, Any]:
     """Build a validated document for the 'orders' collection."""
     clean_order_id = _require_non_empty_str(order_id, "order_id")
@@ -144,16 +148,25 @@ def build_order_doc(
     if outcome not in VALID_ORDER_OUTCOMES:
         raise ValidationError(f"'actual_outcome' must be one of {sorted(VALID_ORDER_OUTCOMES)}.")
 
+    prev_orders = _require_non_negative_int(previous_order_count, "previous_order_count")
+    prev_rtos = _require_non_negative_int(previous_rto_count, "previous_rto_count")
+    if prev_rtos > prev_orders:
+        raise ValidationError("'previous_rto_count' cannot exceed 'previous_order_count'.")
+
     now = utc_now()
     return {
         "order_id": clean_order_id,
         "seller_id": clean_seller_id,
         "customer_id": clean_customer_id,
+        "customer_name": str(customer_name or "").strip(),
+        "customer_phone": str(customer_phone or "").strip(),
         "order_value": round(float(order_value), 2),
         "payment_mode": payment_normalized,
         "product_category": clean_category,
         "delivery_pincode": pincode,
         "order_timestamp": _require_datetime(order_timestamp, "order_timestamp"),
+        "previous_order_count": prev_orders,
+        "previous_rto_count": prev_rtos,
         "actual_outcome": outcome,
         "created_at": now,
         "updated_at": now,
