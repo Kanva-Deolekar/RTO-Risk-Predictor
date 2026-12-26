@@ -3,6 +3,7 @@
 from pathlib import Path
 from flask import Flask, request
 from config.settings import get_config
+from backend.database import init_db
 from backend.routes.health import health_bp
 from backend.routes.pages import pages_bp
 from backend.utils.responses import error_response
@@ -13,8 +14,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 def create_app(config_name: str | None = None) -> Flask:
     """Create and configure a Flask application instance.
 
-    Note: Database connections (MongoDB Atlas) and ML model loading
-    are intentionally deferred to later phases.
+    Initializes the reusable MongoDB Atlas client container safely.
+    ML model loading and WhatsApp Cloud API remain deferred to later phases.
     """
     config_class = get_config(config_name)
 
@@ -25,6 +26,10 @@ def create_app(config_name: str | None = None) -> Flask:
         static_url_path="/static",
     )
     app.config.from_object(config_class)
+
+    # Initialize reusable MongoDB client container (safe if URI is unset or offline)
+    if app.config.get("MONGODB_AUTO_INIT", True):
+        init_db(app, eager_ping=False)
 
     # Register blueprints
     api_prefix = app.config["API_PREFIX"].rstrip("/")

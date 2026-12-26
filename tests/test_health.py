@@ -18,7 +18,8 @@ def test_health_endpoint(client):
     body = response.get_json()
     assert body["success"] is True
     assert body["data"]["status"] == "ok"
-    assert body["data"]["modules"]["database"] == "not_connected"
+    assert "database" in body["data"]["modules"]
+    assert "database_name" in body["data"]["modules"]
     assert body["data"]["modules"]["ml_model"] == "not_loaded"
     assert body["data"]["modules"]["whatsapp_api"] == "not_configured"
 

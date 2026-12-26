@@ -28,9 +28,27 @@ class BaseConfig:
         if origin.strip()
     ]
 
-    # Placeholder settings for future MongoDB Atlas phase (not connected yet)
-    MONGODB_URI = os.getenv("MONGODB_URI", "")
-    MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "rto_risk_predictor")
+    # MongoDB Atlas configuration (read from environment only; never expose in APIs)
+    MONGODB_URI = os.getenv("MONGODB_URI", "").strip()
+    DB_NAME = (
+        os.getenv("DB_NAME")
+        or os.getenv("MONGODB_DB_NAME")
+        or "rto_predictor"
+    ).strip()
+    MONGODB_SERVER_SELECTION_TIMEOUT_MS = int(
+        os.getenv("MONGODB_SERVER_SELECTION_TIMEOUT_MS", "5000")
+    )
+    MONGODB_CONNECT_TIMEOUT_MS = int(
+        os.getenv("MONGODB_CONNECT_TIMEOUT_MS", "5000")
+    )
+    MONGODB_SOCKET_TIMEOUT_MS = int(
+        os.getenv("MONGODB_SOCKET_TIMEOUT_MS", "10000")
+    )
+    MONGODB_AUTO_INIT = os.getenv("MONGODB_AUTO_INIT", "true").lower() in (
+        "true",
+        "1",
+        "yes",
+    )
 
     # Placeholder settings for future ML phase (not loaded yet)
     ML_ARTIFACTS_DIR = str(BASE_DIR / os.getenv("ML_ARTIFACTS_DIR", "ml/artifacts"))
@@ -57,6 +75,7 @@ class TestingConfig(BaseConfig):
     ENV_NAME = "testing"
     DEBUG = False
     TESTING = True
+    MONGODB_AUTO_INIT = False
 
 
 class ProductionConfig(BaseConfig):
