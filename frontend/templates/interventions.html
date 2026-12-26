@@ -1,0 +1,66 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+<!-- Summary Strip -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-label">High-Risk Orders</div>
+            <div class="kpi-value text-danger tabular-nums" id="int-high-risk-count">&mdash;</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Awaiting Confirmation</div>
+            <div class="kpi-value text-warning tabular-nums" id="int-awaiting-count">&mdash;</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-label">On Hold</div>
+            <div class="kpi-value tabular-nums" id="int-hold-count">&mdash;</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Reviewed (Preview)</div>
+            <div class="kpi-value text-success tabular-nums" id="int-reviewed-count">0</div>
+        </div>
+    </div>
+</div>
+
+<!-- High-Risk & Manual Review Queue -->
+<div class="saas-card">
+    <div class="saas-card-header flex-wrap gap-2">
+        <div>
+            <h2 class="saas-card-title">Manual Review &amp; Intervention Queue</h2>
+            <p class="small text-muted mb-0">
+                Preview workflow for high-risk and medium-risk orders before dispatch. Actions update local UI state only (WhatsApp Cloud API not connected).
+            </p>
+        </div>
+        <select id="intervention-filter" class="form-select form-select-sm" style="width: auto;">
+            <option value="high">High Risk Only</option>
+            <option value="all">High &amp; Medium Risk</option>
+        </select>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table saas-table mb-0">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Risk Score</th>
+                    <th>Suggested Action</th>
+                    <th>Confirmation Status</th>
+                    <th class="text-end">Manual Action (Preview)</th>
+                </tr>
+            </thead>
+            <tbody id="interventions-table-body"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pages/interventions.js') }}"></script>
+{% endblock %}

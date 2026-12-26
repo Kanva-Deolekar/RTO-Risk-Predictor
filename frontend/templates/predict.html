@@ -1,0 +1,148 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Input Form -->
+    <div class="col-lg-7">
+        <div class="saas-card">
+            <div class="saas-card-header">
+                <h2 class="saas-card-title">Order Details for Risk Assessment</h2>
+                <span class="badge bg-light text-secondary border">Preview Form</span>
+            </div>
+            <div class="saas-card-body">
+                <form id="prediction-form" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="pred-order-id" class="form-label">Order ID (Optional)</label>
+                            <input type="text" class="form-control" id="pred-order-id" placeholder="e.g., ORD-94825" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-payment" class="form-label">Payment Mode</label>
+                            <select class="form-select" id="pred-payment" required>
+                                <option value="">Select payment mode...</option>
+                                <option value="COD">Cash on Delivery (COD)</option>
+                                <option value="Prepaid">Prepaid (UPI / Card / NetBanking)</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a payment mode.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-amount" class="form-label">Order Amount (&#8377;)</label>
+                            <input type="number" class="form-control" id="pred-amount" min="1" step="1" placeholder="e.g., 2499" required />
+                            <div class="invalid-feedback">Enter a valid order amount greater than 0.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-category" class="form-label">Product Category</label>
+                            <select class="form-select" id="pred-category" required>
+                                <option value="">Select category...</option>
+                                <option value="Apparel">Apparel</option>
+                                <option value="Footwear">Footwear</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Beauty">Beauty</option>
+                                <option value="Home & Kitchen">Home &amp; Kitchen</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a product category.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-past-orders" class="form-label">Customer Past Orders</label>
+                            <input type="number" class="form-control" id="pred-past-orders" min="0" step="1" value="0" required />
+                            <div class="invalid-feedback">Enter 0 or a positive integer.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-past-rtos" class="form-label">Customer Past RTOs</label>
+                            <input type="number" class="form-control" id="pred-past-rtos" min="0" step="1" value="0" required />
+                            <div class="invalid-feedback" id="pred-rto-feedback">Past RTOs cannot exceed past orders.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-pincode" class="form-label">Delivery Pincode</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="pred-pincode"
+                                pattern="^[1-9][0-9]{5}$"
+                                maxlength="6"
+                                placeholder="e.g., 226001"
+                                required
+                            />
+                            <div class="invalid-feedback">Enter a valid 6-digit Indian pincode.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="pred-customer-history" class="form-label">Address Completeness</label>
+                            <select class="form-select" id="pred-customer-history">
+                                <option value="complete">Complete (House No. + Landmark)</option>
+                                <option value="partial">Partial (Missing landmark)</option>
+                                <option value="minimal">Minimal / Short address</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4 pt-2">
+                        <button type="submit" class="btn btn-primary px-4 d-inline-flex align-items-center gap-2">
+                            <i data-lucide="sparkles" class="icon-sm"></i>
+                            <span>Predict RTO Risk</span>
+                        </button>
+                        <button type="reset" class="btn btn-light border px-3" id="pred-reset-btn">Clear Form</button>
+                    </div>
+                    <div class="form-text mt-2">
+                        Note: This button runs a client-side UI preview calculation only. No Scikit-learn / XGBoost backend model is connected yet.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prediction Output Card -->
+    <div class="col-lg-5">
+        <div class="saas-card h-100">
+            <div class="saas-card-header">
+                <h2 class="saas-card-title">Prediction Result</h2>
+                <span class="preview-pill" style="font-size: 0.68rem;">Simulated Preview</span>
+            </div>
+            <div class="saas-card-body d-flex flex-column justify-content-center" id="prediction-placeholder">
+                <div class="text-center py-5 text-muted">
+                    <i data-lucide="gauge" class="icon-lg mb-2 opacity-50"></i>
+                    <p class="small mb-0">Fill in the order details and click <strong>Predict RTO Risk</strong> to preview the risk score panel.</p>
+                </div>
+            </div>
+
+            <div class="saas-card-body d-none" id="prediction-result">
+                <div class="text-center mb-4">
+                    <div id="result-ring" class="risk-score-ring medium mb-3">
+                        <span class="risk-score-number tabular-nums" id="result-score">--</span>
+                        <span class="small fw-medium opacity-75">/ 100</span>
+                    </div>
+                    <span id="result-badge" class="risk-badge risk-medium">Medium Risk</span>
+                    <div class="small text-muted mt-2" id="result-meta">Order preview</div>
+                </div>
+
+                <div class="p-3 rounded-3 border bg-light mb-3">
+                    <div class="small fw-bold text-dark mb-1 d-flex align-items-center gap-1">
+                        <i data-lucide="lightbulb" class="icon-sm text-primary"></i>
+                        <span>Suggested Action</span>
+                    </div>
+                    <p class="small text-secondary mb-0" id="result-action"></p>
+                </div>
+
+                <div>
+                    <div class="small fw-bold text-dark mb-2">Key Factors (Preview)</div>
+                    <ul class="list-group list-group-flush small" id="result-factors"></ul>
+                </div>
+
+                <div class="alert alert-warning py-2 px-3 small mt-3 mb-0">
+                    Simulated UI preview only &mdash; real ML probability predictions will be connected in a later phase.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pages/predict.js') }}"></script>
+{% endblock %}

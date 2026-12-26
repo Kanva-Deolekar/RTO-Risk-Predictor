@@ -1,0 +1,97 @@
+{% extends "base_dashboard.html" %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+/>
+{% endblock %}
+
+{% block content %}
+<!-- Top Charts Row -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="saas-card h-100">
+            <div class="saas-card-header">
+                <h2 class="saas-card-title">RTO Trend Over Time (%)</h2>
+                <span class="badge bg-light text-secondary border">Mock Preview</span>
+            </div>
+            <div class="saas-card-body">
+                <div class="chart-container">
+                    <canvas id="analyticsRtoTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="saas-card h-100">
+            <div class="saas-card-header">
+                <h2 class="saas-card-title">Delivered vs RTO Orders</h2>
+                <span class="badge bg-light text-secondary border">Monthly</span>
+            </div>
+            <div class="saas-card-body">
+                <div class="chart-container">
+                    <canvas id="deliveredVsRtoChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Category & Financial Loss Row -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-5">
+        <div class="saas-card h-100">
+            <div class="saas-card-header">
+                <h2 class="saas-card-title">Product Category RTO Rate</h2>
+                <span class="badge bg-light text-secondary border">By %</span>
+            </div>
+            <div class="saas-card-body">
+                <div class="chart-container">
+                    <canvas id="categoryRtoChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="saas-card h-100">
+            <div class="saas-card-header">
+                <h2 class="saas-card-title">Financial Loss Breakdown (&#8377;)</h2>
+                <span class="badge bg-light text-secondary border">Stacked</span>
+            </div>
+            <div class="saas-card-body">
+                <div class="chart-container">
+                    <canvas id="financialLossChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pincode RTO Heatmap -->
+<div class="saas-card">
+    <div class="saas-card-header flex-wrap">
+        <div>
+            <h2 class="saas-card-title">Pincode-Level RTO Heatmap (India)</h2>
+            <p class="small text-muted mb-0">Interactive preview rendered with Leaflet &amp; OpenStreetMap using mock city/pincode clusters.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="risk-badge risk-low">Low (&lt;15%)</span>
+            <span class="risk-badge risk-medium">Medium (15–25%)</span>
+            <span class="risk-badge risk-high">High (&gt;25%)</span>
+        </div>
+    </div>
+    <div class="saas-card-body">
+        <div id="pincode-map"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/pages/analytics.js') }}"></script>
+{% endblock %}

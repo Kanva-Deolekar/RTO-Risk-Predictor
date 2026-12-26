@@ -1,0 +1,256 @@
+{% extends "base_public.html" %}
+
+{% block title %}{{ frontend_config.appName }} &middot; Reduce E-Commerce RTO Before You Ship{% endblock %}
+
+{% block body %}
+<!-- Public Navbar -->
+<nav class="navbar navbar-expand-lg landing-nav sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="{{ url_for('pages.landing') }}">
+            <span class="brand-mark" style="width: 34px; height: 34px;">
+                <i data-lucide="shield-alert" class="icon-sm"></i>
+            </span>
+            <span>RTO Risk Predictor</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="landingNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+                <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="#how-it-works">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="{{ url_for('pages.dashboard') }}">Live UI Preview</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('pages.login') }}" class="btn btn-outline-secondary px-3">Log in</a>
+                <a href="{{ url_for('pages.register') }}" class="btn btn-primary px-3">Get Started</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section py-5 py-lg-6">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="hero-badge mb-3">
+                    <i data-lucide="sparkles" class="icon-sm"></i>
+                    Built for Indian D2C &amp; E-Commerce Sellers
+                </span>
+                <h1 class="display-5 fw-bold lh-sm mb-3" style="letter-spacing: -0.025em;">
+                    Predict Return To Origin Risk <span style="color: var(--rto-primary);">Before You Ship</span>
+                </h1>
+                <p class="lead text-secondary mb-4" style="font-size: 1.08rem;">
+                    Stop losing margins on two-way shipping and blocked COD inventory. Score every
+                    incoming order, identify risky pincodes, and trigger smart pre-dispatch checks
+                    from one clean dashboard.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{{ url_for('pages.register') }}" class="btn btn-primary btn-lg px-4 d-inline-flex align-items-center gap-2">
+                        <span>Create Seller Account</span>
+                        <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </a>
+                    <a href="{{ url_for('pages.dashboard') }}" class="btn btn-outline-primary btn-lg px-4">
+                        Explore Dashboard UI
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 small text-muted">
+                    <span class="d-inline-flex align-items-center gap-1">
+                        <i data-lucide="check-circle-2" class="icon-sm text-success"></i> COD &amp; Prepaid scoring
+                    </span>
+                    <span class="d-inline-flex align-items-center gap-1">
+                        <i data-lucide="check-circle-2" class="icon-sm text-success"></i> Pincode risk heatmaps
+                    </span>
+                    <span class="d-inline-flex align-items-center gap-1">
+                        <i data-lucide="check-circle-2" class="icon-sm text-success"></i> WhatsApp-ready workflow
+                    </span>
+                </div>
+            </div>
+
+            <!-- Hero Visual Preview Card -->
+            <div class="col-lg-6">
+                <div class="saas-card p-4 shadow-lg border-0">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <div class="small text-muted fw-medium">Sample Pre-Dispatch Check</div>
+                            <div class="fw-bold">Order #ORD-94821 &middot; Lucknow (226001)</div>
+                        </div>
+                        <span class="risk-badge risk-high">High Risk</span>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-4">
+                            <div class="p-3 rounded-3 bg-light">
+                                <div class="small text-muted">Payment</div>
+                                <div class="fw-semibold">COD</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 rounded-3 bg-light">
+                                <div class="small text-muted">Amount</div>
+                                <div class="fw-semibold tabular-nums">&#8377;2,499</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 rounded-3 bg-light">
+                                <div class="small text-muted">Risk Score</div>
+                                <div class="fw-bold text-danger tabular-nums">81 / 100</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress mb-3" style="height: 8px;">
+                        <div class="progress-bar bg-danger" role="progressbar" style="width: 81%;" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="p-3 rounded-3 border bg-white d-flex align-items-start gap-2">
+                        <i data-lucide="message-square-warning" class="icon-md text-warning flex-shrink-0 mt-1"></i>
+                        <div class="small">
+                            <div class="fw-semibold text-dark">Suggested Action (UI Preview)</div>
+                            <div class="text-muted">Verify COD order via WhatsApp confirmation or offer a prepaid discount before pickup.</div>
+                        </div>
+                    </div>
+                    <div class="text-end mt-2">
+                        <span class="text-muted" style="font-size: 0.72rem;">Illustrative mock preview &middot; ML model not yet connected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 bg-light">
+    <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+            <h2 class="fw-bold mb-2">Everything Sellers Need to Lower RTO</h2>
+            <p class="text-secondary mb-0">
+                Designed around real Indian D2C operations—from high-value COD orders to tier-2/3 pincode volatility.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="saas-card p-4 h-100">
+                    <div class="feature-icon-box mb-3"><i data-lucide="sparkles" class="icon-md"></i></div>
+                    <h3 class="h6 fw-bold">Pre-Shipment Risk Scoring</h3>
+                    <p class="text-secondary small mb-0">
+                        Predict RTO likelihood using payment mode, order value, customer history, category, and destination pincode.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="saas-card p-4 h-100">
+                    <div class="feature-icon-box mb-3" style="background: var(--rto-high-soft); color: var(--rto-high);">
+                        <i data-lucide="map-pin" class="icon-md"></i>
+                    </div>
+                    <h3 class="h6 fw-bold">Pincode RTO Heatmaps</h3>
+                    <p class="text-secondary small mb-0">
+                        Spot geographic return hotspots across India using interactive Leaflet &amp; OpenStreetMap visualizations.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="saas-card p-4 h-100">
+                    <div class="feature-icon-box mb-3" style="background: var(--rto-medium-soft); color: var(--rto-medium);">
+                        <i data-lucide="alert-triangle" class="icon-md"></i>
+                    </div>
+                    <h3 class="h6 fw-bold">Intervention Queue</h3>
+                    <p class="text-secondary small mb-0">
+                        Review high-risk COD orders before manifest generation, hold suspicious shipments, and track confirmations.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="saas-card p-4 h-100">
+                    <div class="feature-icon-box mb-3" style="background: var(--rto-low-soft); color: var(--rto-low);">
+                        <i data-lucide="file-spreadsheet" class="icon-md"></i>
+                    </div>
+                    <h3 class="h6 fw-bold">Historical CSV Upload</h3>
+                    <p class="text-secondary small mb-0">
+                        Bring past shipping history to inspect order trends and prepare training datasets for future ML models.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="saas-card p-4 h-100">
+                    <div class="feature-icon-box mb-3"><i data-lucide="indian-rupee" class="icon-md"></i></div>
+                    <h3 class="h6 fw-bold">Financial Loss Analytics</h3>
+                    <p class="text-secondary small mb-0">
+                        Break down forward shipping, reverse logistics, and handling losses by month and product category.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="saas-card p-4 h-100">
+                    <div class="feature-icon-box mb-3" style="background: #f1f5f9; color: #334155;">
+                        <i data-lucide="message-circle" class="icon-md"></i>
+                    </div>
+                    <h3 class="h6 fw-bold">WhatsApp Confirmation Ready</h3>
+                    <p class="text-secondary small mb-0">
+                        Built with a dedicated workflow for automated COD confirmations via WhatsApp Cloud API in a later phase.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="py-5 bg-white border-top border-bottom">
+    <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h2 class="fw-bold mb-2">How It Works</h2>
+            <p class="text-secondary mb-0">Three simple steps from order intake to safer dispatch.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-3 bg-light h-100">
+                    <div class="step-number mb-3">1</div>
+                    <h3 class="h6 fw-bold">Import or Enter Orders</h3>
+                    <p class="text-secondary small mb-0">
+                        Add individual orders or upload historical CSV exports with payment mode, value, category, and pincode.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-3 bg-light h-100">
+                    <div class="step-number mb-3">2</div>
+                    <h3 class="h6 fw-bold">Score Risk Before Pickup</h3>
+                    <p class="text-secondary small mb-0">
+                        Orders are categorized into Low (Green), Medium (Amber), or High (Red) risk with recommended actions.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-3 bg-light h-100">
+                    <div class="step-number mb-3">3</div>
+                    <h3 class="h6 fw-bold">Act &amp; Track Savings</h3>
+                    <p class="text-secondary small mb-0">
+                        Hold or confirm high-risk orders in the intervention queue and measure RTO trends over time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Band -->
+<section class="py-5" style="background-color: var(--rto-navy);">
+    <div class="container text-center py-3">
+        <h2 class="fw-bold text-white mb-2">Ready to protect your shipping margins?</h2>
+        <p class="mb-4" style="color: #94a3b8;">Explore the complete seller dashboard UI or register to preview the onboarding flow.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="{{ url_for('pages.register') }}" class="btn btn-primary btn-lg px-4">Register Now</a>
+            <a href="{{ url_for('pages.login') }}" class="btn btn-outline-light btn-lg px-4">Seller Login</a>
+        </div>
+    </div>
+</section>
+
+<!-- Public Footer -->
+<footer class="bg-white border-top py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+        <span>&copy; 2026 {{ frontend_config.appName }} &middot; v{{ frontend_config.appVersion }}</span>
+        <span>Frontend UI Preview &middot; Backend &amp; ML integration planned in later phases</span>
+    </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left Navigation Pills -->
+    <div class="col-lg-3">
+        <div class="saas-card p-2">
+            <div class="nav flex-column nav-pills gap-1" id="settings-tabs" role="tablist" aria-orientation="vertical">
+                <button class="nav-link active text-start d-flex align-items-center gap-2" id="tab-profile" data-bs-toggle="pill" data-bs-target="#pane-profile" type="button" role="tab">
+                    <i data-lucide="user" class="icon-sm"></i>
+                    <span>Seller Profile</span>
+                </button>
+                <button class="nav-link text-start d-flex align-items-center gap-2" id="tab-notifications" data-bs-toggle="pill" data-bs-target="#pane-notifications" type="button" role="tab">
+                    <i data-lucide="bell" class="icon-sm"></i>
+                    <span>Notifications</span>
+                </button>
+                <button class="nav-link text-start d-flex align-items-center gap-2" id="tab-business" data-bs-toggle="pill" data-bs-target="#pane-business" type="button" role="tab">
+                    <i data-lucide="sliders-horizontal" class="icon-sm"></i>
+                    <span>Business Settings</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Content Panes -->
+    <div class="col-lg-9">
+        <div class="tab-content">
+            <!-- Seller Profile -->
+            <div class="tab-pane fade show active" id="pane-profile" role="tabpanel" aria-labelledby="tab-profile">
+                <div class="saas-card">
+                    <div class="saas-card-header">
+                        <h2 class="saas-card-title">Seller Profile</h2>
+                        <span class="badge bg-light text-secondary border">Mock Profile</span>
+                    </div>
+                    <div class="saas-card-body">
+                        <form id="profile-settings-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="set-business-name" class="form-label">Business Name</label>
+                                    <input type="text" class="form-control" id="set-business-name" required />
+                                    <div class="invalid-feedback">Business name is required.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="set-owner-name" class="form-label">Primary Contact Name</label>
+                                    <input type="text" class="form-control" id="set-owner-name" required />
+                                    <div class="invalid-feedback">Contact name is required.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="set-email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="set-email" required />
+                                    <div class="invalid-feedback">Enter a valid email address.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="set-phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="set-phone" required />
+                                    <div class="invalid-feedback">Phone number is required.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="set-gstin" class="form-label">GSTIN (Optional)</label>
+                                    <input type="text" class="form-control" id="set-gstin" maxlength="15" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="set-dispatch-city" class="form-label">Primary Dispatch Hub</label>
+                                    <input type="text" class="form-control" id="set-dispatch-city" required />
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary">Save Profile (UI Preview)</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="tab-pane fade" id="pane-notifications" role="tabpanel" aria-labelledby="tab-notifications">
+                <div class="saas-card">
+                    <div class="saas-card-header">
+                        <h2 class="saas-card-title">Notification Preferences</h2>
+                        <span class="badge bg-light text-secondary border">Preview Only</span>
+                    </div>
+                    <div class="saas-card-body">
+                        <form id="notifications-settings-form">
+                            <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                                <div>
+                                    <div class="fw-semibold small">High-Risk Order Alerts (Email)</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Receive alerts whenever an order exceeds your high-risk threshold.</div>
+                                </div>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" id="notif-email-high" checked />
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                                <div>
+                                    <div class="fw-semibold small">Automated WhatsApp COD Confirmation</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Planned integration via WhatsApp Cloud API (later phase).</div>
+                                </div>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" id="notif-whatsapp-cod" />
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-3">
+                                <div>
+                                    <div class="fw-semibold small">Weekly RTO Summary Digest</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Weekly overview of RTO rates, pincode hotspots, and losses.</div>
+                                </div>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" id="notif-weekly-digest" checked />
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary">Save Preferences (UI Preview)</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Settings -->
+            <div class="tab-pane fade" id="pane-business" role="tabpanel" aria-labelledby="tab-business">
+                <div class="saas-card">
+                    <div class="saas-card-header">
+                        <h2 class="saas-card-title">Business &amp; Risk Threshold Settings</h2>
+                        <span class="badge bg-light text-secondary border">Preview Only</span>
+                    </div>
+                    <div class="saas-card-body">
+                        <form id="business-settings-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="biz-cod-limit" class="form-label">High-Value COD Review Limit (&#8377;)</label>
+                                    <input type="number" class="form-control" id="biz-cod-limit" min="100" step="100" value="2500" required />
+                                    <div class="form-text">COD orders above this value are flagged for review.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="biz-dispatch-pincode" class="form-label">Origin Warehouse Pincode</label>
+                                    <input type="text" class="form-control" id="biz-dispatch-pincode" pattern="^[1-9][0-9]{5}$" maxlength="6" value="400053" required />
+                                    <div class="invalid-feedback">Enter a valid 6-digit Indian pincode.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="biz-low-threshold" class="form-label">Low Risk Max Score</label>
+                                    <input type="number" class="form-control" id="biz-low-threshold" min="10" max="60" value="35" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="biz-high-threshold" class="form-label">High Risk Min Score</label>
+                                    <input type="number" class="form-control" id="biz-high-threshold" min="40" max="95" value="66" required />
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary">Save Business Rules (UI Preview)</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pages/settings.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,33 @@
+# ==========================================
+# Web Framework & Backend Core
+# ==========================================
+Flask>=3.1,<4.0
+python-dotenv>=1.0,<2.0
+Flask-Cors>=5.0,<6.0
+
+# ==========================================
+# Database (MongoDB Atlas via PyMongo)
+# Connected in a later phase
+# ==========================================
+pymongo[srv]>=4.10,<5.0
+
+# ==========================================
+# Machine Learning & Data Processing
+# Implemented in a later phase
+# ==========================================
+pandas>=2.2,<3.0
+numpy>=2.0,<3.0
+scikit-learn>=1.6,<2.0
+xgboost>=2.1,<4.0
+joblib>=1.4,<2.0
+
+# ==========================================
+# External Integrations (e.g., WhatsApp Cloud API)
+# Implemented in a later phase
+# ==========================================
+requests>=2.32,<3.0
+
+# ==========================================
+# Testing & Quality
+# ==========================================
+pytest>=8.3,<9.0

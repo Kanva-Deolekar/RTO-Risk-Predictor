@@ -1,0 +1,49 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Datasets (keep directory structure, ignore actual data files)
+datasets/raw/*
+datasets/processed/*
+datasets/external/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+!datasets/external/.gitkeep
+
+# Machine Learning artifacts & saved models
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+*.pkl
+*.joblib
+*.model
+*.ubj
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

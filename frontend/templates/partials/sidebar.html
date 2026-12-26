@@ -1,0 +1,78 @@
+<a href="{{ url_for('pages.dashboard') }}" class="sidebar-brand">
+    <span class="brand-mark">
+        <i data-lucide="shield-alert" class="icon-md"></i>
+    </span>
+    <div>
+        <div class="sidebar-brand-title">RTO Risk Predictor</div>
+        <div class="sidebar-brand-sub">D2C Seller Intelligence</div>
+    </div>
+</a>
+
+<div class="flex-grow-1 overflow-y-auto pb-3">
+    <div class="sidebar-section-label">Overview</div>
+    <ul class="sidebar-nav">
+        <li>
+            <a href="{{ url_for('pages.dashboard') }}" class="sidebar-link {% if active_page == 'dashboard' %}active{% endif %}">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('pages.analytics') }}" class="sidebar-link {% if active_page == 'analytics' %}active{% endif %}">
+                <i data-lucide="bar-chart-3"></i>
+                <span>Analytics</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-section-label">Operations</div>
+    <ul class="sidebar-nav">
+        <li>
+            <a href="{{ url_for('pages.orders') }}" class="sidebar-link {% if active_page == 'orders' %}active{% endif %}">
+                <i data-lucide="package"></i>
+                <span>Order Management</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('pages.predict') }}" class="sidebar-link {% if active_page == 'predict' %}active{% endif %}">
+                <i data-lucide="sparkles"></i>
+                <span>RTO Prediction</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('pages.interventions') }}" class="sidebar-link {% if active_page == 'interventions' %}active{% endif %}">
+                <i data-lucide="alert-triangle"></i>
+                <span>Interventions</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-section-label">Account</div>
+    <ul class="sidebar-nav">
+        <li>
+            <a href="{{ url_for('pages.settings') }}" class="sidebar-link {% if active_page == 'settings' %}active{% endif %}">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('pages.landing') }}" class="sidebar-link">
+                <i data-lucide="globe"></i>
+                <span>Public Site</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="sidebar-footer">
+    <div class="sidebar-user-card">
+        <div class="avatar-circle">AS</div>
+        <div class="min-w-0 flex-grow-1">
+            <div class="text-white small fw-semibold text-truncate">Aarav Sharma</div>
+            <div class="text-truncate" style="font-size: 0.72rem; color: #94a3b8;">UrbanThread D2C (Preview)</div>
+        </div>
+        <a href="{{ url_for('pages.login') }}" class="text-secondary text-decoration-none" title="Sign out (preview)">
+            <i data-lucide="log-out" class="icon-sm"></i>
+        </a>
+    </div>
+</div>
